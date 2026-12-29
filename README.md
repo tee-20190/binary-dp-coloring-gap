@@ -2,6 +2,8 @@
 
 Thomas Shanahan · [ORCID 0009-0002-8914-5603](https://orcid.org/0009-0002-8914-5603) · @tee-20190
 
+Archived release [v1.0.0](https://github.com/tee-20190/binary-dp-coloring-gap/releases/tag/v1.0.0) · DOI [10.5281/zenodo.25735674](https://doi.org/10.5281/zenodo.25735674) · commit `4be8a14bfa3fb74abb88c0cce04e6131e1d5af11`
+
 For every even k at least four, every non-2-DP-colourable k-uniform hypergraph with distinct edges has at least 2^(k-1) + max{2, c k^(1/3)} edges, where c > 0 is an absolute constant. In particular the excess over 2^(k-1) tends to infinity along the even uniformities, as Bernshteyn and Kostochka conjectured. The minimum is 10 at k = 4. For k at least two, unsatisfiable Boolean k-CNFs on distinct k-variable supports have at least 2^k + max{2, c k^(1/3)} clauses, and the minimum is 6 at k = 2. These statements are proved in Lean 4. The cube-root rate uses the published formalization teorth/pfr of the polynomial Freiman–Ruzsa theorem in characteristic two. The divergence of the excess also has an elementary proof that avoids that theorem.
 
 [Read the manuscript (PDF)](paper.pdf) · [Markdown version](paper.md) · [LaTeX source](src/paper.tex) · [Verification guide](code/VERIFICATION_README.md) · [Lean statements](lean/Challenge.lean)
