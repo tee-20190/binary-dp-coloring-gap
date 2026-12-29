@@ -1,0 +1,10 @@
+# lake env lean with_pfr/Audit.lean
+# Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PFR_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.pfrChar2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.proposition_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.theorem2_fourier_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.theorem1_dp_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.corollary8_cnf_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.mTilde2_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryDPGap.Unconditional.mTilde2Prime_cubic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]

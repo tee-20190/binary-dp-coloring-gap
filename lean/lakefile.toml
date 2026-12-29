@@ -1,0 +1,30 @@
+name = "BinaryDPGap"
+version = "0.1.0"
+defaultTargets = ["BinaryDPGap", "BinaryDPGapPFR"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Published formalization of the polynomial Freiman-Ruzsa theorem in characteristic two.
+# Its v4.36.0 tag uses the same Lean version and the same Mathlib commit.
+[[require]]
+name = "PFR"
+git = "https://github.com/teorth/pfr.git"
+rev = "v4.36.0"
+
+# The proof library. The cubic bounds here take PFRChar2 as an explicit hypothesis.
+[[lean_lib]]
+name = "BinaryDPGap"
+
+# Proves PFRChar2 from the PFR package and restates the cubic bounds without it.
+[[lean_lib]]
+name = "BinaryDPGapPFR"
+srcDir = "with_pfr"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

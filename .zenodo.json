@@ -1,0 +1,23 @@
+{
+  "title": "The gap above the first-moment bound for binary DP-colouring",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Shanahan, Thomas",
+      "affiliation": "Independent",
+      "orcid": "0009-0002-8914-5603"
+    }
+  ],
+  "description": "For every even k at least four, every non-2-DP-colourable k-uniform hypergraph with distinct edges has at least 2^(k-1) + max{2, c k^(1/3)} edges, where c > 0 is an absolute constant. In particular the excess over 2^(k-1) tends to infinity along the even uniformities, as Bernshteyn and Kostochka conjectured. The minimum is 10 at k = 4. For k at least two, unsatisfiable Boolean k-CNFs on distinct k-variable supports have at least 2^k + max{2, c k^(1/3)} clauses, and the minimum is 6 at k = 2. These statements are proved in Lean 4. The cube-root rate uses the published formalization teorth/pfr of the polynomial Freiman–Ruzsa theorem in characteristic two. The divergence of the excess also has an elementary proof that avoids that theorem. AI systems contributed to the mathematics, writing, verification programs and Lean proofs. The manuscript awaits independent human review.",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "DP-colouring",
+    "hypergraphs",
+    "Fourier analysis",
+    "Boolean satisfiability",
+    "Lean 4"
+  ],
+  "notes": "The MIT license covers software and Lean code. Data, tables and documentation use CC BY 4.0. Thomas Shanahan retains all rights to the manuscript in every format. Repository: https://github.com/tee-20190/binary-dp-coloring-gap"
+}

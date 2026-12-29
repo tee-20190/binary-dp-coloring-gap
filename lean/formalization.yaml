@@ -1,0 +1,368 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The gap above the first-moment bound for binary DP-colouring
+  description: For every even k at least four, every non-2-DP-colourable k-uniform hypergraph with distinct edges
+    has at least 2^(k-1) + max{2, c k^(1/3)} edges, where c > 0 is an absolute constant. In particular the excess
+    over 2^(k-1) tends to infinity along the even uniformities, as Bernshteyn and Kostochka conjectured. The minimum
+    is 10 at k = 4. For k at least two, unsatisfiable Boolean k-CNFs on distinct k-variable supports have at least
+    2^k + max{2, c k^(1/3)} clauses, and the minimum is 6 at k = 2. These statements are proved in Lean 4. The cube-root
+    rate uses the published formalization teorth/pfr of the polynomial Freiman–Ruzsa theorem in characteristic two.
+    The divergence of the excess also has an elementary proof that avoids that theorem.
+  authors:
+  - Thomas Shanahan
+  responsible_maintainers:
+  - Thomas Shanahan
+  license: MIT
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C65
+  - 05C15
+  - 05D05
+sources:
+- title: The gap above the first-moment bound for binary DP-colouring
+  authors:
+  - Thomas Shanahan
+  type: paper
+  id: https://github.com/tee-20190/binary-dp-coloring-gap
+  relationship: formalizes
+  location: Theorems 1, 2, 6 and 7, Corollary 8 (lower bound and exact value), Proposition 3.1 and Lemmas 3, 4 and
+    5, December 28, 2026
+  note: Unpublished manuscript by the author of this formalization. It has not been peer reviewed.
+- title: DP-colorings of hypergraphs
+  authors:
+  - Anton Bernshteyn
+  - Alexandr Kostochka
+  type: paper
+  id: https://arxiv.org/abs/1807.08178v4
+  location: Definitions 1.9–1.13 and 1.22, Problem 1.19, Section 2.1
+  relationship: adapts
+  note: Source of the definitions, the conjecture, Problem 1.19 and the ten-edge construction. Its upper bounds
+    are not formalized.
+- title: DP-colorings of uniform hypergraphs and splittings of Boolean hypercube into faces
+  authors:
+  - Vladimir N. Potapov
+  type: paper
+  id: https://arxiv.org/abs/1905.04461v5
+  relationship: background
+  note: Settles odd uniformities, where the excess is zero. Not formalized here.
+- title: On a conjecture of Marton
+  authors:
+  - W. T. Gowers
+  - Ben Green
+  - Freddie Manners
+  - Terence Tao
+  type: paper
+  id: https://arxiv.org/abs/2311.05762
+  location: Theorem 1.2
+  relationship: background
+  note: The polynomial Freiman–Ruzsa theorem in characteristic two, stated here as PFRChar2.
+related_formalizations:
+- id: https://github.com/teorth/pfr
+  relationship: builds-on
+  note: Release v4.36.0, commit 54dc86a9c2eb28daf5b9f7593205cdc12345f27c. Its theorem PFR_conjecture is imported
+    and used to prove PFRChar2. That theorem is the work of its authors and is not a comparison target here.
+- id: https://github.com/lefttosolve2/open-math-agents
+  relationship: independent
+  note: Entry arxiv-1807.08178 states and proves the earlier bound of Bernshteyn and Kostochka (Theorem 1.18), excess
+    at least one for even uniformities. It is not used here.
+- id: https://github.com/Arnav123-s/cubic-idempotent-bound
+  relationship: independent
+  note: A decomposition theorem for integer-valued functions on finite abelian groups, released on 27 December 2026.
+    It bounds the number of cosets, while Proposition 3.1 here bounds a summed logarithmic cost on the binary cube.
+    It is not used here.
+status:
+  scope: All 32 compared declarations are proved. Seven of them, in the namespace Unconditional, use teorth/pfr
+    and have no unproved hypothesis. Six others are the same bounds with PFRChar2 as an explicit hypothesis, proved
+    without that library. The remaining nineteen do not involve the polynomial Freiman–Ruzsa theorem. The constants
+    C and c are asserted to exist and are not computed. The upper bounds of Bernshteyn and Kostochka, the theorem
+    of Potapov for odd uniformities and the value 3 at k = 2 are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: BinaryDPGap.Headline.mTilde2_divergence
+    file: BinaryDPGap/Headline.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Headline.mTilde2_log_gap
+    file: BinaryDPGap/Headline.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Unconditional.mTilde2_cubic_gap
+    file: with_pfr/BinaryDPGapPFR/Instantiate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Unconditional.mTilde2Prime_cubic_gap
+    file: with_pfr/BinaryDPGapPFR/Instantiate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.theorem7_exact_k4
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.theorem7_dp_excess_ge_two
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.corollary8_exact_k2
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.corollary8_cnf_excess_ge_two
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Unconditional.theorem1_dp_cubic_gap
+    file: with_pfr/BinaryDPGapPFR/Instantiate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Unconditional.theorem2_fourier_cubic_gap
+    file: with_pfr/BinaryDPGapPFR/Instantiate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.Unconditional.corollary8_cnf_cubic_gap
+    file: with_pfr/BinaryDPGapPFR/Instantiate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.theorem6_elementary_fourier_log_gap
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+  - declaration: BinaryDPGap.MainTheorems.theorem6_elementary_dp_divergence
+    file: BinaryDPGap/MainTheorems.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: other
+    models:
+    - GPT-6.3 Astra Pro
+    tool_setup: Mathematical arguments and drafting of the manuscript that is formalized.
+  - method: agent
+    framework: Claude Code
+    models:
+    - Claude Opus 5.6
+    tool_setup: Lean 4.36.0 and Mathlib v4.36.0. Proof construction, the link to teorth/pfr, conversion to the module
+      system, axiom and kernel checks.
+  - method: agent
+    framework: Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Statement review against the manuscript and earlier packaging.
+  notes: Thomas Shanahan directed the work and is responsible for it. AI systems contributed to the mathematics,
+    writing, verification programs and Lean proofs. The manuscript awaits independent human review.
+fidelity:
+  divergences: The numbers mTilde2 and mTilde2Prime are defined through antipodal pairs and single clauses on finite
+    families of distinct supports. Headline.not_colourable_iff and Headline.mTilde2_eq show that the first definition
+    agrees with arbitrary matchings of forbidden words. Each minimum is a natural-number infimum. Headline.mTilde2_mem
+    and Headline.mTilde2Prime_mem show that it is attained for k at least one and k at least two. At k = 1 there
+    is no such CNF, and mTilde2Prime 1 is zero by convention. Functions on the binary cube are real valued with
+    an explicit integrality hypothesis. PaperForms.lemma4 gives the coordinate parameterization stated in the manuscript.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Codex
+  notes: An AI review compared an earlier selection of 13 statements with the manuscript and the cited problem.
+    The present selection of 32 has been built and checked mechanically. No human peer review is claimed.
+alignment:
+  namespace: BinaryDPGap
+  statements:
+  - source: Theorem 6. Divergence along even uniformities
+    lean: BinaryDPGap.Headline.mTilde2_divergence
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Theorem 6. Logarithmic bound for the minimum
+    lean: BinaryDPGap.Headline.mTilde2_log_gap
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Theorems 1 and 7. Cube-root bound for the minimum
+    lean: BinaryDPGap.Unconditional.mTilde2_cubic_gap
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Corollary 8. Cube-root bound for distinct-support CNFs
+    lean: BinaryDPGap.Unconditional.mTilde2Prime_cubic_gap
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Theorem 7. Exact minimum at four
+    lean: BinaryDPGap.MainTheorems.theorem7_exact_k4
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Theorem 7. Excess at least two
+    lean: BinaryDPGap.MainTheorems.theorem7_dp_excess_ge_two
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Corollary 8. Exact minimum for 2-CNFs
+    lean: BinaryDPGap.MainTheorems.corollary8_exact_k2
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Corollary 8. CNF excess at least two
+    lean: BinaryDPGap.MainTheorems.corollary8_cnf_excess_ge_two
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Section 1. Matchings and antipodal pairs
+    lean: BinaryDPGap.Headline.not_colourable_iff
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Section 1. The minimum in terms of matchings
+    lean: BinaryDPGap.Headline.mTilde2_eq
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Section 1. Existence of the DP minimum
+    lean: BinaryDPGap.Headline.mTilde2_mem
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Section 1. Existence of the CNF minimum
+    lean: BinaryDPGap.Headline.mTilde2Prime_mem
+    module: BinaryDPGap.Headline
+    status: proved
+  - source: Theorem 1. Cubic inequality for DP-colouring
+    lean: BinaryDPGap.Unconditional.theorem1_dp_cubic_gap
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Theorem 2. Cubic Fourier inequality
+    lean: BinaryDPGap.Unconditional.theorem2_fourier_cubic_gap
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Corollary 8. Cubic inequality for CNFs
+    lean: BinaryDPGap.Unconditional.corollary8_cnf_cubic_gap
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Theorem 6. Elementary Fourier inequality
+    lean: BinaryDPGap.MainTheorems.theorem6_elementary_fourier_log_gap
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Theorem 6. Divergence for all obstructions
+    lean: BinaryDPGap.MainTheorems.theorem6_elementary_dp_divergence
+    module: BinaryDPGap.MainTheorems
+    status: proved
+  - source: Proposition 3.1. Grouped decomposition
+    lean: BinaryDPGap.Unconditional.proposition_3_1
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Lemma 3. Extraction
+    lean: BinaryDPGap.RigidityAndPositivity.lemma3_extraction
+    module: BinaryDPGap.RigidityAndPositivity
+    status: proved
+  - source: Lemma 4. Rigidity of the top layer
+    lean: BinaryDPGap.PaperForms.lemma4
+    module: BinaryDPGap.PaperForms
+    status: proved
+  - source: Lemma 5. Positivity obstruction
+    lean: BinaryDPGap.PaperForms.lemma5
+    module: BinaryDPGap.PaperForms
+    status: proved
+  - source: Section 8. Ten-edge construction
+    lean: BinaryDPGap.SmallExact.bk10_canAntipodalCover
+    module: BinaryDPGap.SmallExact
+    status: proved
+  - source: Section 8. Sign matrix contradiction
+    lean: BinaryDPGap.SmallExact.three_by_three_impossibility
+    module: BinaryDPGap.SmallExact
+    status: proved
+  - source: Section 8. Even partition bound
+    lean: BinaryDPGap.SmallExact.even_k_ge_six_prod_lt
+    module: BinaryDPGap.SmallExact
+    status: proved
+  - source: Section 8. Six-clause construction
+    lean: BinaryDPGap.SmallExact.cnf6_canUnaryCover
+    module: BinaryDPGap.SmallExact
+    status: proved
+  - source: Section 3. Characteristic-two PFR, from teorth/pfr
+    lean: BinaryDPGap.Unconditional.pfrChar2
+    module: BinaryDPGapPFR.Instantiate
+    status: proved, using teorth/pfr
+  - source: Theorems 1 and 7. Conditional cube-root bound
+    lean: BinaryDPGap.Headline.mTilde2_cubic_gap
+    module: BinaryDPGap.Headline
+    status: proved under the hypothesis PFRChar2
+  - source: Corollary 8. Conditional cube-root bound for CNFs
+    lean: BinaryDPGap.Headline.mTilde2Prime_cubic_gap
+    module: BinaryDPGap.Headline
+    status: proved under the hypothesis PFRChar2
+  - source: Theorem 1. Conditional cubic inequality
+    lean: BinaryDPGap.MainTheorems.theorem1_dp_cubic_gap
+    module: BinaryDPGap.MainTheorems
+    status: proved under the hypothesis PFRChar2
+  - source: Theorem 2. Conditional Fourier inequality
+    lean: BinaryDPGap.MainTheorems.theorem2_fourier_cubic_gap
+    module: BinaryDPGap.MainTheorems
+    status: proved under the hypothesis PFRChar2
+  - source: Corollary 8. Conditional cubic inequality for CNFs
+    lean: BinaryDPGap.MainTheorems.corollary8_cnf_cubic_gap
+    module: BinaryDPGap.MainTheorems
+    status: proved under the hypothesis PFRChar2
+  - source: Proposition 3.1. Conditional grouped decomposition
+    lean: BinaryDPGap.PaperForms.proposition_3_1
+    module: BinaryDPGap.PaperForms
+    status: proved under the hypothesis PFRChar2

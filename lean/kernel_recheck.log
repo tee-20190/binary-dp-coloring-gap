@@ -1,0 +1,25 @@
+# lake env leanchecker, one module at a time
+# Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+BinaryDPGap.BSG exit 0
+BinaryDPGap.CubeTools exit 0
+BinaryDPGap.Definitions exit 0
+BinaryDPGap.Energy exit 0
+BinaryDPGap.Extraction exit 0
+BinaryDPGap.FourierReduction exit 0
+BinaryDPGap.HarmonicTools exit 0
+BinaryDPGap.Headline exit 0
+BinaryDPGap.IdempotentDecomp exit 0
+BinaryDPGap.MainTheorems exit 0
+BinaryDPGap.MassApprox exit 0
+BinaryDPGap.OuterIteration exit 0
+BinaryDPGap.PaperForms exit 0
+BinaryDPGap.Positivity exit 0
+BinaryDPGap.Prelude exit 0
+BinaryDPGap.RigidityAndPositivity exit 0
+BinaryDPGap.SignArray exit 0
+BinaryDPGap.SmallExact exit 0
+BinaryDPGap.SpanBound exit 0
+BinaryDPGap.TopLayer exit 0
+BinaryDPGap.Tracks exit 0
+BinaryDPGapPFR.Instantiate exit 0
+modules not passing: 0

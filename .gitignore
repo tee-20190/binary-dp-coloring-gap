@@ -1,0 +1,15 @@
+.lake/
+__pycache__/
+*.py[cod]
+*.olean*
+*.ilean
+*.trace
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+!/lean/axioms.log
+!/lean/with_pfr/axioms.log
+!/lean/kernel_recheck.log
+!/lean/comparator.log
