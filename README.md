@@ -1,6 +1,6 @@
 # The gap above the first-moment bound for binary DP-colouring
 
-**Two questions from Bernshteyn and Kostochka's Problem 1.19 answered.** For every even k ≥ 4, the minimum edge count of a non-2-DP-colourable k-uniform hypergraph with distinct edges exceeds the first-moment bound by at least two; that excess tends to infinity along the even uniformities.**
+**Two questions from Bernshteyn and Kostochka's Problem 1.19 answered.** For every even k ≥ 4, the minimum edge count of a non-2-DP-colourable k-uniform hypergraph with distinct edges exceeds the first-moment bound by at least two; that excess tends to infinity along the even uniformities.
 
 **Lean 4 proof audit: 33 declarations.** The cube-root rate builds on the published teorth/pfr formalization; the divergence also has an elementary proof. AI systems contributed to the mathematics and formalization. The manuscript awaits independent human review.
 
